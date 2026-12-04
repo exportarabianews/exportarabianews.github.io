@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<channel>
+<title>Radio Export</title>
+<link>https://exportarabianews.github.io/</link>
+<language>en</language>
+<description>The Gulf, in plain English. Automatically generated summaries of public news feeds (sources named), plus machine-written commentary and discussion on GCC current affairs. All voices are synthetic.</description>
+<itunes:explicit>false</itunes:explicit>
+<itunes:category text="News"/>
+<item><title>Pilot 1 - Gulf Briefing</title><enclosure url="https://exportarabianews.github.io/3-pilot1-gulf-briefing.mp3" type="audio/mpeg" length="1040301"/><guid>radio-export-pilot-1</guid><pubDate>Fri, 04 Dec 2026 01:20:00 +0100</pubDate><description>News summary generated automatically. Sources: Al Jazeera, Arab News, The National.</description></item>
+<item><title>Pilot 2 - The Take (opinion)</title><enclosure url="https://exportarabianews.github.io/4-pilot2-the-take.mp3" type="audio/mpeg" length="910413"/><guid>radio-export-pilot-2</guid><pubDate>Fri, 04 Dec 2026 01:21:00 +0100</pubDate><description>Machine-written opinion segment.</description></item>
+</channel></rss>
