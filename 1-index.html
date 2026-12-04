@@ -1,12 +1,39 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radio Export - The Gulf, in plain English</title>
-<style>body{font-family:system-ui,sans-serif;background:#0e1b2c;color:#f3efe6;max-width:720px;margin:0 auto;padding:32px 20px;line-height:1.5}h1{font-size:2.4rem;margin:0}h1 span{color:#e8a33d}.tag{color:#e8a33d;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.card{background:#16294099;border:1px solid #2a4468;border-radius:12px;padding:16px;margin:16px 0}audio{width:100%;margin-top:8px}.note{font-size:.85rem;color:#b9c4d4}a{color:#e8a33d}</style></head><body>
-<p class="tag">Pilot episodes</p>
+<link rel="alternate" type="application/rss+xml" title="Radio Export" href="feed.xml">
+<style>
+body{font-family:system-ui,sans-serif;background:#0e1b2c;color:#f3efe6;max-width:720px;margin:0 auto;padding:32px 20px;line-height:1.5}
+h1{font-size:2.4rem;margin:0}h1 span{color:#e8a33d}.tag{color:#e8a33d;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:0 0 4px}
+.card{background:#16294099;border:1px solid #2a4468;border-radius:12px;padding:16px;margin:16px 0}
+#play{display:block;margin:24px auto 8px;width:120px;height:120px;border-radius:50%;border:0;background:#e8a33d;color:#0e1b2c;font-size:3rem;cursor:pointer}
+#play:focus{outline:3px solid #f3efe6}
+#now{text-align:center;font-size:1.3rem;font-weight:600;min-height:1.6em}#sub{text-align:center;color:#b9c4d4;min-height:1.4em}
+#live{color:#e8a33d;text-align:center;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+ol{padding-left:20px}li.on{color:#e8a33d;font-weight:600}
+.note{font-size:.85rem;color:#b9c4d4}a{color:#e8a33d}
+</style></head><body>
+<p class="tag">Radio Export</p>
 <h1>Radio <span>Export</span></h1>
 <p>The Gulf, in plain English. News summaries, commentary and discussion on GCC current affairs.</p>
+<div class="card">
+<div id="live">On air now</div>
+<button id="play" aria-label="Play">&#9654;</button>
+<div id="now">Press play to start</div><div id="sub"></div>
+<audio id="a" preload="auto"></audio>
+</div>
+<div class="card"><strong>How this works.</strong> Radio Export is a continuous playlist radio, not a live broadcast from a server. Press play and the programmes run one after another and loop. New episodes are added to the playlist as they are produced.</div>
 <div class="card">Radio Export uses synthetic voices and automatically generated summaries of public news feeds, with sources named. Opinion and discussion segments are machine-written.</div>
-<h2>Pilot episodes</h2>
-<div class="card"><strong>1. Gulf Briefing</strong><br>News summary. Sources: Al Jazeera, Arab News, The National.<audio controls src="pilot1-gulf-briefing.mp3"></audio></div>
-<div class="card"><strong>2. The Take</strong><br>Opinion.<audio controls src="pilot2-the-take.mp3"></audio></div>
+<h2>Programme</h2>
+<ol id="list"></ol>
 <p><a href="feed.xml">Podcast RSS</a></p>
-<p class="note">News items are our own short summaries with attribution; follow the source links for the full stories. We are not affiliated with the outlets named. Errors? Contact: TBD.</p>
-</body></html>
+<p class="note">News items are our own short summaries with attribution; follow the source links for the full stories. We are not affiliated with the outlets named.</p>
+<script>
+var a=document.getElementById('a'),btn=document.getElementById('play'),now=document.getElementById('now'),sub=document.getElementById('sub'),list=document.getElementById('list');
+var eps=[],i=0,playing=false;
+function render(){list.innerHTML='';eps.forEach(function(e,k){var li=document.createElement('li');li.textContent=e.title+' - '+e.kind;if(k===i&&playing)li.className='on';list.appendChild(li);});}
+function load(k){i=k%eps.length;a.src=eps[i].file;now.textContent=eps[i].title;sub.textContent=eps[i].kind+(eps[i].sources?' | Sources: '+eps[i].sources:'');render();}
+function start(){load(i);var p=a.play();if(p&&p.catch)p.catch(function(){playing=false;btn.innerHTML='&#9654;';});}
+btn.onclick=function(){if(!eps.length)return;if(playing){a.pause();playing=false;btn.innerHTML='&#9654;';}else{playing=true;btn.innerHTML='&#10074;&#10074;';if(!a.src)start();else a.play();}render();};
+a.addEventListener('ended',function(){load(i+1);a.play();});
+a.addEventListener('error',function(){if(eps.length>1&&playing){load(i+1);a.play();}});
+fetch('playlist.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){eps=d.episodes||[];if(eps.length){now.textContent='Press play to start';sub.textContent=eps.length+' programmes in rotation';}render();}).catch(function(){now.textContent='Playlist unavailable';});
+</script></body></html>
